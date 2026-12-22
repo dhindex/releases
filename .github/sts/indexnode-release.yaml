@@ -1,8 +1,8 @@
-# STS broker rule: IndexNode release workflows may publish releases to this repo.
+# STS broker rule: IndexNode and IndexNode-for-Android release workflows of dhindex/appbox (the landing repo; the old lancec-codebox/appbox no longer publishes) may publish releases to this repo.
 # Broker: https://sts.ref12cf.workers.dev (azdevex/sts). The caller proves itself with its GitHub OIDC token.
-subject_pattern: 'repo:(lancec-codebox|dhindex)(@[0-9]+)?/appbox(@[0-9]+)?:ref:refs/heads/main'
+subject_pattern: 'repo:dhindex(@[0-9]+)?/appbox(@[0-9]+)?:ref:refs/heads/main'
 claim_pattern:
-  job_workflow_ref: '(lancec-codebox|dhindex)/appbox/\.github/workflows/indexnode\.yml@refs/heads/main'
+  job_workflow_ref: 'dhindex/appbox/\.github/workflows/indexnode(-android)?\.yml@refs/heads/main'
 permissions:
   contents: write     # one-hour token for this repo only (IndexNode assets are larger than POST /release accepts)
 releases: publish     # small releases may be published by the broker itself
